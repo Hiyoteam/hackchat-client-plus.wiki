@@ -32,6 +32,7 @@ hook.register("in","send",function(args){
     if(args[0].cmd == "chat"){
         args[0].text=args[0].text.replaceAll("Hello","Hi");
     };
+    return args
 });
 ```
 # 目前HC++的Hooks与简介
