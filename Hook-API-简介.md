@@ -21,7 +21,7 @@ hook.register("before","connect",function(args){
 hook.register("in","send",function(args){
     if(args[0].cmd == "chat"){
         //禁止事件
-        return
+        return false
     };
 });
 ```
