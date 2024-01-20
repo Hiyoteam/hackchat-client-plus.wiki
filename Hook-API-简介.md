@@ -6,8 +6,34 @@
 WIP
 
 # 绑定Hook
-WIP
+绑定Hook用于在某个Hook被触发时运行某函数。
+## 示例
+### 在连接之前弹出"Hello, world!"
+```javascript
+hook.register("before","connect",function(args){
+    alert("Hello, world!");
+    return args
+});
+```
 
+### 禁止用户聊天
+```javascript
+hook.register("in","send",function(args){
+    if(args[0].cmd == "chat"){
+        //禁止事件
+        return
+    };
+});
+```
+
+### 将用户发送的所有"Hello"改成"Hi"
+```javascript
+hook.register("in","send",function(args){
+    if(args[0].cmd == "chat"){
+        args[0].text=args[0].text.replaceAll("Hello","Hi");
+    };
+});
+```
 # 目前HC++的Hooks与简介
 ## Before::connect
 ### 简介
